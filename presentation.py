@@ -47,6 +47,17 @@ def render(card,period,theme,L,index=0,thumbs=None,limit=40):
         from PIL import ImageOps
         mask=Image.new("L",size,0); ImageDraw.Draw(mask).rounded_rectangle((0,0,size[0]-1,size[1]-1),radius=8,fill=255)
         im.paste(ImageOps.fit(image,size),xy,mask)
+    def placeholder(x,y,size,video):
+        w,h=size; cx=x+w/2; cy=y+h/2
+        from PIL import ImageColor
+        base=ImageColor.getrgb(bg); ink=ImageColor.getrgb(fg)
+        muted=tuple(round(a*.88+b*.12) for a,b in zip(base,ink))
+        d.rounded_rectangle((x,y,x+w-1,y+h-1),radius=8,fill=muted)
+        if video:
+            d.polygon([(cx-8,cy-12),(cx-8,cy+12),(cx+13,cy)],fill=accent)
+        else:
+            d.ellipse((cx-8,cy-19,cx+8,cy-3),fill=accent)
+            d.rounded_rectangle((cx-15,cy+1,cx+15,cy+17),radius=8,fill=accent)
     def txt(x,y,s,size=32,bold=False,color=fg,width=960,maxlines=2):
         f=font(size,bold); lines=[]; line=''
         for word in str(s).split():
@@ -68,8 +79,8 @@ def render(card,period,theme,L,index=0,thumbs=None,limit=40):
             if not id:continue
             is_video=any(id==r[2] for r in rows if r[2]) and len(id)==11 and '/' not in id; size=(124,70) if is_video else (70,70); image=(thumbs or {}).get(id)
             if image:paste_thumb(image,size,(56,int(y)))
-            else:d.rounded_rectangle((56,y,56+size[0],y+70),radius=10,fill=accent);d.text((70,y+12),name[:1],font=font(30,True),fill=bg)
-            txt(175,y,shorten(name,limit),30,True,width=800,maxlines=1);txt(175,y+35,value,26,color=accent);y+=82
+            else:placeholder(56,y,size,is_video)
+            txt(196,y,shorten(name,limit),30,True,width=824,maxlines=1);txt(196,y+35,value,26,color=accent);y+=82
         for i,(name,value,id) in enumerate(r for r in rows if not r[2]):
             x=56+(i%2)*490; yy=y+(i//2)*92; d.rounded_rectangle((x,yy,x+460,yy+84),radius=15,outline=accent,width=2);txt(x+15,yy+5,name,23,width=430,maxlines=1);txt(x+15,yy+32,value,36,True,accent,width=430,maxlines=1)
     elif key=='month':
@@ -78,6 +89,11 @@ def render(card,period,theme,L,index=0,thumbs=None,limit=40):
         for name,value,_ in rows:
             txt(56,y,name,22,width=180,maxlines=1); d.rounded_rectangle((245,y+5,245+int(600*int(value)/peak),y+23),radius=6,fill=accent); d.text((1020,y),value,font=font(22),fill=fg,anchor='ra'); y+=step
     else:
+        ranked=key in ('topviews','videos')
+        peak=max([int(v.replace(',','')) for _,v,_ in rows] or [1]) if ranked else 1
+        value_width=max([d.textlength(v,font=font(30,True)) for _,v,_ in rows] or [0])
+        bar_end=int(1020-value_width-24)
+        if ranked: y=min(y,194)
         for i,(name,value,id) in enumerate(rows):
             if key in ('topviews','videos','favorite','summary'):
                 x=120 if key in ('topviews','videos') else 56
@@ -87,9 +103,19 @@ def render(card,period,theme,L,index=0,thumbs=None,limit=40):
                     if image:
                         from PIL import ImageOps
                         paste_thumb(image,size,(x,int(y)))
-                    else:d.rounded_rectangle((x,y,x+size[0],y+size[1]),radius=8,fill=accent);d.text((x+10,y+8),name[:1],font=font(30,True),fill=bg)
+                    else:placeholder(x,y,size,key=='videos')
                     x+=size[0]+16
-                txt(x,y,shorten(name,limit),28,True,width=850-x,maxlines=2);d.text((1020,y),value,font=font(30,True),fill=fg,anchor='ra');y+=79
+                if ranked:
+                    f=font(28,True); name=shorten(name,limit)
+                    while name and d.textlength(name,font=f)>max(1,bar_end-x):
+                        name=name[:-2].rstrip('…')+'…' if len(name)>1 else ''
+                    d.text((x,y),name,font=f,fill=fg)
+                    if bar_end>x:
+                        d.rounded_rectangle((x,y+40,bar_end,y+50),radius=5,outline=accent,width=1)
+                        length=round((bar_end-x)*int(value.replace(',',''))/max(1,peak))
+                        if length>0:d.rounded_rectangle((x,y+40,x+length,y+50),radius=5,fill=accent)
+                else:txt(x,y,shorten(name,limit),28,True,width=850-x,maxlines=2)
+                d.text((1020,y),value,font=font(30,True),fill=fg,anchor='ra');y+=79
             else:
                 y=txt(56,y,name,30,width=960,maxlines=2);y=txt(56,y,value,52,True,accent,maxlines=1)+15
     if note:txt(56,im.height-75,note,18,color=accent,maxlines=2)
