@@ -2,6 +2,24 @@
 
 An unofficial, local-first Windows application for exploring your YouTube viewing history and creating shareable recap cards. Not affiliated with Google or YouTube.
 
+## Screenshots
+
+All screenshots use fictional demonstration data.
+
+![Main application window](screenshots/01-main-window.png)
+
+| Your YouTube Recap | Top 5 Channels |
+| --- | --- |
+| ![Your YouTube Recap](screenshots/02-your-recap.png) | ![Top 5 Channels](screenshots/03-top-channels.png) |
+
+| Monthly Activity | Overview |
+| --- | --- |
+| ![Monthly Activity](screenshots/04-monthly-activity.png) | ![Overview](screenshots/05-overview.png) |
+
+## Try the demonstration dataset
+
+Download [demo-watch-history-2026.json](demo-watch-history-2026.json), open it in the application and select 2026. It contains 10,000 synthetic viewing events and no personal viewing history. Leave thumbnail downloading disabled for this dataset because its video and channel identifiers are fictional.
+
 ## Getting started
 
 Install Python 3.11 or newer from python.org (including Tkinter and the Python launcher). Extract the source archive, double-click Build-Windows.bat, then launch dist/YouTubeRecap.exe. The built executable does not require Python on the destination computer. The source package contains a build script, not a prebuilt Windows executable. For a published Windows binary, check the repository Releases page. Unsigned binaries may trigger Windows SmartScreen; verify the download and checksum before running.
