@@ -2,6 +2,14 @@
 
 An unofficial, local-first Windows application for exploring your YouTube viewing history and creating shareable recap cards. Not affiliated with Google or YouTube.
 
+## Download for Windows
+
+[Download YouTube Recap Utility for Windows](https://github.com/Cothilian/youtube-recap-utility/releases) — Windows x64. Once the binary release is available, download the ZIP archive, extract all files and launch `YouTubeRecap.exe`. No Python installation is required.
+
+### Windows SmartScreen
+
+The executable is unsigned and may trigger a Microsoft Defender SmartScreen reputation warning. Download only from this repository and compare the SHA-256 checksum with the published checksum file. Scan the extracted executable with your antivirus. A matching checksum confirms integrity, not safety. If you have verified the download and trust it, More info → Run anyway may be available. Do not disable Windows security features.
+
 ## Screenshots
 
 All screenshots use fictional demonstration data.
@@ -49,4 +57,4 @@ Statistics are computed locally from your selected JSON file. No account login, 
 
 ## Development and release status
 
-Install dependencies with `python -m pip install -r requirements.txt`. Run `python recap.py` from the source directory. Run `python -m unittest discover` with a graphical desktop available (or xvfb-run on Linux). The approved RC1 interface is preserved. The project is licensed under MIT (see LICENSE). The Windows release binary must be built and tested separately. Third-party components retain their own licenses (see THIRD_PARTY.md).
+Install dependencies with `python -m pip install -r requirements.txt`. Run `python recap.py` from the source directory. Run `python -m unittest discover` with a graphical desktop available (or xvfb-run on Linux). The project is licensed under MIT (see LICENSE). The Windows release binary must be built and tested separately. Third-party components retain their own licenses (see THIRD_PARTY.md).
