@@ -2,13 +2,11 @@
 
 An unofficial, local-first Windows application for exploring your YouTube viewing history and creating shareable recap cards. Not affiliated with Google or YouTube.
 
-## Download for Windows
+## Download the source code
 
-[Download YouTube Recap Utility for Windows](https://github.com/Cothilian/youtube-recap-utility/releases) — Windows x64. Once the binary release is available, download the ZIP archive, extract all files and launch `YouTubeRecap.exe`. No Python installation is required.
+[Download the source release from GitHub Releases](https://github.com/Cothilian/youtube-recap-utility/releases) or use **Code → Download ZIP** on the repository page.
 
-### Windows SmartScreen
-
-The executable is unsigned and may trigger a Microsoft Defender SmartScreen reputation warning. Download only from this repository and compare the SHA-256 checksum with the published checksum file. Scan the extracted executable with your antivirus. A matching checksum confirms integrity, not safety. If you have verified the download and trust it, More info → Run anyway may be available. Do not disable Windows security features.
+Version 1.0.0 is a source-only release under the MIT license. A precompiled Windows executable is planned, pending verification of third-party binary redistribution requirements. No precompiled executable is currently provided. Windows users can build the application locally using the instructions below.
 
 ## Screenshots
 
@@ -30,7 +28,12 @@ Download [demo-watch-history-2026.json](demo-watch-history-2026.json), open it i
 
 ## Getting started
 
-Install Python 3.11 or newer from python.org (including Tkinter and the Python launcher). Extract the source archive, double-click Build-Windows.bat, then launch dist/YouTubeRecap.exe. The built executable does not require Python on the destination computer. The source package contains a build script, not a prebuilt Windows executable. For a published Windows binary, check the repository Releases page. Unsigned binaries may trigger Windows SmartScreen; verify the download and checksum before running.
+1. Install Python 3.11 or newer from [python.org](https://www.python.org/downloads/windows/) (including Tkinter and the Python launcher).
+2. Download and extract the source archive.
+3. Double-click `Build-Windows.bat` to build the application.
+4. Launch `dist/YouTubeRecap.exe`.
+
+The locally built executable does not require Python on the destination computer. The build script downloads dependencies. If you intend to redistribute a compiled executable, review the applicable third-party licensing requirements first.
 
 ## Export your history
 
@@ -57,4 +60,4 @@ Statistics are computed locally from your selected JSON file. No account login, 
 
 ## Development and release status
 
-Install dependencies with `python -m pip install -r requirements.txt`. Run `python recap.py` from the source directory. Run `python -m unittest discover` with a graphical desktop available (or xvfb-run on Linux). The project is licensed under MIT (see LICENSE). The Windows release binary must be built and tested separately. Third-party components retain their own licenses (see THIRD_PARTY.md).
+Install dependencies with `python -m pip install -r requirements.txt`. Run `python recap.py` from the source directory. Run `python -m unittest discover` with a graphical desktop available (or xvfb-run on Linux). The project is licensed under MIT (see LICENSE). The initial public release contains source code only; distribution of a precompiled Windows binary is deferred pending third-party licensing verification. Third-party components retain their own licenses (see THIRD_PARTY.md).
